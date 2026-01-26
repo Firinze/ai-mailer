@@ -1,0 +1,23 @@
+[
+  {
+    "Email": "fadel@example.bj",
+    "First name": "Fadel",
+    "Last name": "Adjou",
+    "Job title": "Directeur Innovation",
+    "Location": "Benin"
+  },
+  {
+    "Email": "alice@example.fr",
+    "First name": "Alice",
+    "Last name": "Dubois",
+    "Job title": "Product Designer",
+    "Location": "France"
+  },
+  {
+    "Email": "john@example.com",
+    "First name": "John",
+    "Last name": "Smith",
+    "Job title": "Data Scientist",
+    "Location": "USA"
+  }
+]
