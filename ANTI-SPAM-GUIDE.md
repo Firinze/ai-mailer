@@ -1,90 +1,74 @@
-# Guide Anti-Spam - AI Mailer 📧
+# Guide Anti-Spam et Délivrabilité - AI Mailer
 
-## 🚨 Pourquoi vos emails vont en spam ?
+Ce guide rassemble les règles essentielles à appliquer avant et pendant vos campagnes avec AI Mailer pour éviter le dossier spam et préserver la réputation de votre domaine.
 
-### 1. **Authentification du Domaine** ⭐ (CRITIQUE)
+---
 
-C'est la raison #1 ! Sans authentification, **100% de vos emails iront en spam**.
+## 1. Authentification du domaine (Priorité critique)
 
-#### Configuration Resend Obligatoire :
+Sans authentification DNS correcte, la grande majorité de vos emails sera filtrée ou placée en spam.
 
-1. **Allez sur Resend Dashboard** → Domains
-2. **Ajoutez votre domaine** (ex: `votredomaine.com`)
-3. **Configurez les DNS** :
+### Configuration obligatoire sur Resend
+
+1. Ouvrez **Resend Dashboard -> Domains**.
+2. Ajoutez votre domaine d'envoi (exemple : `votredomaine.com`).
+3. Configurez les enregistrements DNS suivants chez votre registraire :
 
 ```dns
 # SPF Record (TXT)
 v=spf1 include:resend.com ~all
 
-# DKIM Record (TXT) 
-[Fourni par Resend - copiez-collez exactement]
+# DKIM Record (TXT)
+[Valeur fournie par Resend, à copier exactement]
 
 # DMARC Record (TXT)
 v=DMARC1; p=none; rua=mailto:dmarc@votredomaine.com
 ```
 
-4. **Vérifiez** : Tous les records doivent avoir une ✓ verte
+4. Vérifiez dans Resend que tous les enregistrements sont validés.
 
-⚠️ **IMPORTANT** : N'utilisez PAS `@resend.dev` en production, utilisez votre propre domaine !
-
----
-
-### 2. **Email d'Expédition**
-
-❌ **Mauvais** :
-```
-noreply@votredomaine.com
-contact@resend.dev
-```
-
-✅ **Bon** :
-```
-prenom@votredomaine.com
-hello@votredomaine.com
-```
-
-**Conseil** : Utilisez un email réel que vous pouvez consulter pour les réponses.
+> [!IMPORTANT]
+> N'utilisez jamais une adresse `@resend.dev` pour une campagne de prospection en production. Expédiez toujours depuis votre propre domaine vérifié.
 
 ---
 
-### 3. **Contenu de l'Email**
+## 2. Adresse d'expédition
 
-#### Mots à ÉVITER absolument :
+| À éviter | Recommandé |
+| :--- | :--- |
+| `noreply@votredomaine.com` | `prenom@votredomaine.com` |
+| `contact@resend.dev` | `bonjour@votredomaine.com` ou `hello@votredomaine.com` |
 
-```
-❌ Gratuit, Free, Urgent, Cliquez ici
-❌ Offre limitée, Garantie 100%
-❌ Argent facile, Gagnez de l'argent
-❌ Félicitations, Vous avez gagné
-❌ Promotion exclusive, Dernière chance
-❌ MAJUSCULES EXCESSIVES
-❌ !!!! Points d'exclamation multiples
-```
-
-#### Bonnes Pratiques :
-
-✅ **Sujet court** : 30-50 caractères
-✅ **Personnalisé** : Utilisez le prénom et le poste
-✅ **Professionnel** : Ton respectueux
-✅ **Spécifique** : Mentionnez des détails réels
-✅ **Texte brut** : Pas de HTML complexe
+Utilisez une boîte réelle que vous consultez afin de traiter rapidement les réponses et les demandes de désinscription.
 
 ---
 
-### 4. **Structure de l'Email**
+## 3. Contenu et mots à éviter
 
-#### Template Recommandé :
+### Mots et pratiques déclencheurs de filtres anti-spam
+- Termes commerciaux agressifs : `gratuit`, `free`, `urgent`, `cliquez ici`, `offre limitée`, `garantie 100%`, `argent facile`, `félicitations`, `vous avez gagné`, `promotion exclusive`, `dernière chance`.
+- Mise en forme agressive : mots entiers en MAJUSCULES, points d'exclamation multiples (`!!!!`), emojis dans l'objet.
 
-```
+### Bonnes pratiques de rédaction
+- **Objet court** : 30 à 50 caractères maximum, informatif et sobre.
+- **Personnalisation réelle** : Mentionnez le prénom, le poste ou le contexte géographique.
+- **Ton professionnel** : Direct, respectueux et conversationnel.
+- **Format simple** : Texte sobre sans HTML lourd ni images promotionnelles.
+
+---
+
+## 4. Structure recommandée d'un email B2B
+
+```text
 Bonjour [Prénom],
 
-[Phrase d'accroche personnalisée mentionnant leur poste/entreprise]
+[Phrase d'accroche personnalisée mentionnant son poste ou son contexte]
 
-[1-2 phrases expliquant pourquoi vous les contactez]
+[1 à 2 phrases expliquant la raison précise de votre prise de contact]
 
-[Proposition de valeur claire et concise]
+[Proposition de valeur claire et concrète, sans promesse exagérée]
 
-[Appel à l'action simple]
+[Appel à l'action simple, par exemple proposer un échange de 15 minutes]
 
 Cordialement,
 [Votre Nom]
@@ -94,124 +78,77 @@ Cordialement,
 
 ---
 
-### 5. **Ratio Texte/Liens**
+## 5. Liens et ratio texte / liens
 
-- **Maximum 2-3 liens** par email
-- **Ratio 80/20** : 80% texte, 20% liens
-- Évitez les liens raccourcis (bit.ly, etc.)
-- Utilisez des liens complets et clairs
-
----
-
-### 6. **Volume d'Envoi**
-
-⚠️ **Attention au volume** :
-
-- **Nouveaux domaines** : Commencez par 10-20 emails/jour
-- **Augmentez progressivement** : +10% par semaine
-- **Warm-up** : Envoyez d'abord à des emails que vous connaissez
-- **Délai entre envois** : 500ms minimum (déjà configuré dans l'app)
+- Limitez le nombre de liens à **1 ou 2 maximum** par message (idéalement aucun lien dans le tout premier email de prise de contact).
+- Privilégiez au moins **80% de texte** pour **20% de liens** maximum.
+- Évitez les raccourcisseurs d'URL (`bit.ly`, etc.) : utilisez uniquement des URL complètes et explicites.
 
 ---
 
-### 7. **Réputation de l'IP**
+## 6. Volume d'envoi et montée en charge (Warm-up)
 
-Resend gère cela pour vous, mais :
+Si votre domaine est récent, augmentez les volumes progressivement :
 
-- Surveillez votre **taux de rebond** (< 5%)
-- Surveillez votre **taux de plainte** (< 0.1%)
-- Nettoyez votre liste : retirez les emails invalides
+| Période | Volume conseillé | Objectif |
+| :--- | :--- | :--- |
+| **Jours 1 à 3** | 10 emails / jour | Envoyer à des contacts connus pour générer des ouvertures et réponses |
+| **Jours 4 à 7** | 20 emails / jour | Vérifier l'absence de rebonds et la bonne réception en boîte principale |
+| **Semaine 2** | 50 emails / jour | Stabiliser la réputation du domaine |
+| **Semaine 3 et suivantes** | 100 à 200 emails / jour | Augmenter progressivement (+10% à +20% par semaine maximum) |
 
----
-
-### 8. **Test Anti-Spam**
-
-#### Outils pour tester vos emails :
-
-1. **Mail-Tester** : https://www.mail-tester.com
-   - Envoyez un email de test
-   - Obtenez un score /10
-   - Visez 8/10 minimum
-
-2. **GlockApps** : https://glockapps.com
-   - Test de délivrabilité
-   - Vérification spam
-
-3. **Resend Analytics** :
-   - Consultez vos stats d'ouverture
-   - Taux de rebond
-   - Plaintes spam
+L'application intègre déjà un délai de **500 ms** entre chaque envoi lors de l'action **Tout Envoyer** pour éviter les pics de requêtes.
 
 ---
 
-### 9. **Checklist Avant Envoi**
+## 7. Hygiène de liste et réputation
 
-```
-□ Domaine vérifié sur Resend (SPF, DKIM, DMARC)
-□ Email expéditeur professionnel
-□ Sujet court et sans mots spam
-□ Contenu personnalisé avec prénom
-□ Pas de majuscules excessives
-□ Maximum 1 point d'exclamation
-□ Pas de promesses irréalistes
-□ Signature professionnelle complète
-□ Testé sur mail-tester.com (score > 8/10)
-□ Volume d'envoi raisonnable
-```
+Surveillez ces indicateurs dans le tableau de bord Resend :
+- **Taux de livraison** : supérieur à `95%`.
+- **Taux d'ouverture** : généralement entre `10%` et `20%` (ou plus selon le ciblage).
+- **Taux de rebond (Bounce)** : strictement inférieur à `5%`.
+- **Taux de plainte spam** : strictement inférieur à `0.1%`.
+
+Retirez immédiatement toute adresse invalide ou ayant généré un rebond.
 
 ---
 
-### 10. **Monitoring**
+## 8. Outils de test avant campagne
 
-Surveillez dans Resend Dashboard :
-
-- **Delivered** : Taux de livraison (visez > 95%)
-- **Opened** : Taux d'ouverture (10-20% est normal)
-- **Bounced** : Rebonds (< 5%)
-- **Complained** : Plaintes spam (< 0.1%)
+1. **Mail-Tester** ([mail-tester.com](https://www.mail-tester.com)) : Envoyez un email de test pour obtenir une note sur 10 et vérifier SPF/DKIM/DMARC. Visez au minimum `8/10`.
+2. **GlockApps** ([glockapps.com](https://glockapps.com)) : Vérifiez le placement en boîte principale vs onglet promotions ou spam selon les fournisseurs (Gmail, Outlook, etc.).
+3. **Resend Logs & Analytics** : Contrôlez chaque envoi via son `emailId`.
 
 ---
 
-## 🎯 Configuration Recommandée
+## 9. Checklist avant envoi
 
-### Pour Débuter :
+- [ ] Domaine vérifié sur Resend (SPF, DKIM et DMARC valides)
+- [ ] Adresse expéditrice nominative et consultée régulièrement
+- [ ] Objet court (moins de 50 caractères), sans majuscules excessives ni emojis
+- [ ] Contenu personnalisé avec prénom et poste du destinataire
+- [ ] Aucun mot déclencheur de spam ni promesse irréaliste
+- [ ] Maximum un point d'exclamation dans l'ensemble du message
+- [ ] Signature professionnelle complète
+- [ ] Score supérieur à `8/10` sur Mail-Tester
+- [ ] Volume quotidien adapté à l'ancienneté du domaine
 
-1. **Jour 1-3** : 10 emails/jour à des contacts connus
-2. **Jour 4-7** : 20 emails/jour
-3. **Semaine 2** : 50 emails/jour
-4. **Semaine 3+** : 100-200 emails/jour
+---
 
-### Prompt Optimal :
+## 10. Exemple de consigne optimale pour l'IA
 
-```
-"Contacte-les de manière professionnelle pour discuter de [sujet précis]. 
-Mentionne leur poste et leur entreprise. Sois bref et direct. 
-Propose un échange de 15 minutes."
+```text
+Contacte-les de manière professionnelle pour échanger au sujet de [sujet précis].
+Mentionne leur poste et leur localisation de façon naturelle.
+Sois bref, direct et courtois. Propose un échange de 15 minutes la semaine prochaine.
 ```
 
 ---
 
-## ⚠️ Signes d'Alerte
+## 11. Signes d'alerte et actions correctives
 
-Si vous voyez :
-
-- **Taux d'ouverture < 5%** → Vos emails vont en spam
-- **Taux de rebond > 10%** → Liste de contacts invalide
-- **Aucune réponse** → Contenu pas engageant
-
-**Action** : Arrêtez, vérifiez votre configuration, testez avec mail-tester.com
-
----
-
-## 📞 Support
-
-Si problème persiste :
-
-1. Vérifiez Resend Dashboard → Logs
-2. Testez avec mail-tester.com
-3. Consultez la documentation Resend
-4. Contactez le support Resend
-
----
-
-**Bonne chance avec vos campagnes ! 🚀**
+| Symptôme observé | Cause probable | Action immédiate |
+| :--- | :--- | :--- |
+| **Ouverture inférieure à 5%** | Placement en spam ou objet trop commercial | Suspendre les envois, tester sur Mail-Tester et revoir les DNS |
+| **Rebond supérieur à 10%** | Base de contacts obsolète ou mal vérifiée | Nettoyer le fichier JSON avant tout nouvel envoi |
+| **Aucune réponse** | Message trop générique ou proposition floue | Affiner la consigne de rédaction et raccourcir le texte |
